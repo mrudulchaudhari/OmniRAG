@@ -1,0 +1,19 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+pydantic==2.9.2
+python-dotenv==1.0.1
+
+# Ingestion
+pypdf==4.3.1
+beautifulsoup4==4.12.3
+requests==2.32.3
+pandas>=2.2.3
+
+# RAG core
+sentence-transformers==3.0.1
+faiss-cpu>=1.9.0
+rank-bm25==0.2.2
+
+# LLM client (OpenAI-compatible; also works with Azure OpenAI base_url)
+openai==1.45.0
