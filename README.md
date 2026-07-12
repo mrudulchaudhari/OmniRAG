@@ -1,4 +1,5 @@
 # OmniRAG
+the only multisource retrieval augmented QA that you need ;)
 
 A multi-source Retrieval-Augmented Generation (RAG) app: ingest **PDFs, web pages, and CSVs**,
 then ask questions and get answers grounded in that content — with a basic built-in chat frontend.
