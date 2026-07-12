@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OmniRAG</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>OmniRAG</h1>
+      <p class="subtitle">Multi-source RAG</p>
+
+      <section class="panel">
+        <h2>Ingest PDF</h2>
+        <input type="file" id="pdfInput" accept=".pdf" />
+        <button onclick="ingestPDF()">Upload PDF</button>
+      </section>
+
+      <section class="panel">
+        <h2>Ingest CSV</h2>
+        <input type="file" id="csvInput" accept=".csv" />
+        <button onclick="ingestCSV()">Upload CSV</button>
+      </section>
+
+      <section class="panel">
+        <h2>Ingest Web Page</h2>
+        <input type="text" id="urlInput" placeholder="https://example.com/article" />
+        <button onclick="ingestURL()">Fetch URL</button>
+      </section>
+
+      <section class="panel">
+        <h2>Documents</h2>
+        <div id="docList" class="doc-list">No documents yet.</div>
+        <button class="danger" onclick="clearDocs()">Clear all</button>
+      </section>
+
+      <div id="statusMsg" class="status"></div>
+    </aside>
+
+    <main class="main">
+      <div class="chat-header">
+        <h2>Ask a question</h2>
+        <select id="sourceFilter">
+          <option value="">All sources</option>
+          <option value="pdf">PDF only</option>
+          <option value="web">Web only</option>
+          <option value="csv">CSV only</option>
+        </select>
+      </div>
+
+      <div id="chatWindow" class="chat-window">
+        <div class="msg assistant">
+          Upload a PDF, CSV, or web URL on the left, then ask me anything about it.
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <input type="text" id="questionInput" placeholder="Ask something about your documents..." onkeydown="if(event.key==='Enter') askQuestion()" />
+        <button onclick="askQuestion()">Send</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
